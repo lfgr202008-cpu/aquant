@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Aquantex Gastronomy</title>
+    <meta name="description" content="Explore our services: Strategic Gastronomic Consulting, Operational Analysis, Bespoke Event Planning, and Culinary Workshops.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --cor-principal: #2c3e50;
+            --cor-secundaria: #ffffff;
+            --cor-acento: #c5a47e;
+            --cor-texto: #333;
+            --cor-texto-claro: #f4f4f4;
+            --fonte-titulo: 'Playfair Display', serif;
+            --fonte-corpo: 'Lato', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--fonte-corpo); color: var(--cor-texto); line-height: 1.7; background-color: var(--cor-secundaria); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--cor-principal); margin-bottom: 20px; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 1.5rem; }
+        p { margin-bottom: 15px; font-size: 1.1rem; }
+        section { padding: 80px 0; }
+        .cta-button { display: inline-block; background-color: var(--cor-acento); color: var(--cor-secundaria); padding: 12px 25px; text-decoration: none; font-weight: bold; border-radius: 5px; transition: background-color 0.3s ease, transform 0.3s ease; }
+        .cta-button:hover { background-color: #b0936f; transform: translateY(-3px); }
+        .header { background-color: var(--cor-secundaria); box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--fonte-titulo); font-size: 1.8rem; font-weight: 700; color: var(--cor-principal); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: var(--cor-principal); font-weight: 700; position: relative; padding-bottom: 5px; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--cor-acento); transition: width 0.3s ease; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--cor-principal); cursor: pointer; }
+        .footer { background-color: var(--cor-principal); color: var(--cor-texto-claro); padding: 60px 0 20px 0; margin-top: 40px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-family: var(--fonte-titulo); font-size: 1.3rem; color: var(--cor-secundaria); margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background-color: var(--cor-acento); }
+        .footer-col p, .footer-col li { margin-bottom: 10px; color: #ccc; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #ccc; text-decoration: none; transition: color 0.3s ease; }
+        .footer-col a:hover { color: var(--cor-acento); }
+        .footer-col .icon-text { display: flex; align-items: flex-start; gap: 10px; }
+        .footer-col .icon-text i { margin-top: 5px; color: var(--cor-acento); width: 20px; text-align: center; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #444; font-size: 0.9rem; color: #aaa; }
+        .footer-bottom a { color: #ccc; text-decoration: none; }
+        .footer-bottom a:hover { text-decoration: underline; }
+        .page-header { background-color: #f9f9f9; padding: 40px 0; text-align: center; border-bottom: 1px solid #eee; }
+        .page-header h1 { font-size: 3rem; color: var(--cor-principal); margin: 0; }
+        .service-item { display: flex; gap: 30px; margin-bottom: 50px; background-color: #fdfdfd; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .service-item:nth-child(even) { flex-direction: row-reverse; }
+        .service-icon { font-size: 4rem; color: var(--cor-acento); width: 80px; text-align: center; margin-top: 10px; }
+        .service-desc { flex: 1; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { position: absolute; top: 70px; right: 0; width: 100%; background-color: var(--cor-secundaria); flex-direction: column; text-align: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1); max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+            .nav-links.nav-active { max-height: 300px; }
+            .nav-links li { margin: 0; }
+            .nav-links a { display: block; padding: 15px; border-bottom: 1px solid #f0f0f0; }
+            .nav-links a:hover::after { width: 0; }
+            .footer-content { grid-template-columns: 1fr; }
+            .service-item, .service-item:nth-child(even) { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">Aquantex</a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Our Services</h1>
+            </div>
+        </section>
+
+        <section id="services-page">
+            <div class="container">
+
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="service-desc">
+                        <h3>Strategic Gastronomic Consulting</h3>
+                        <p>We elevate your restaurant, hotel, or food service business. Our team provides expert insight to optimize your operation, increase profitability, and enhance your market position.</p>
+                        <ul>
+                            <li>Menu Engineering and Cost Control</li>
+                            <li>Full Operational **Analysis** and Workflow Optimization</li>
+                            <li>Team Training and Development</li>
+                            <li>Brand Positioning and Market Trend **Analysis**</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="service-desc">
+                        <h3>Private & Corporate Events</h3>
+                        <p>We create unforgettable, bespoke culinary experiences. From intimate private dinners to large-scale corporate galas, our team handles every detail with precision and creativity, ensuring your event is a resounding success.</p>
+                        <ul>
+                            <li>Custom Menu Design</li>
+                            <li>Full-Service Catering and Staffing</li>
+                            <li>Wine Pairing and Beverage Management</li>
+                            <li>Themed Events and Conceptual Dinners</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="service-desc">
+                        <h3>Culinary Workshops</h3>
+                        <p>Share the passion for food. We offer hands-on culinary workshops and masterclasses for all skill levels. These are perfect for team-building activities, private parties, or individuals looking to refine their skills.</p>
+                        <ul>
+                            <li>Professional Technique Classes</li>
+                            <li>Themed Workshops (e.g., Italian, French, Pastry)</li>
+                            <li>Corporate Team-Building Events</li>
+                            <li>Private Group Classes</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Aquantex</h4>
+                    <p>Where the art of gastronomy meets innovation. We create unique culinary experiences based in São Paulo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li class="icon-text">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Av. Paulista, 1234 - Bela Vista<br>São Paulo/SP - CEP: 01310-100</span>
+                        </li>
+                        <li class="icon-text">
+                            <i class="fas fa-phone"></i>
+                            <span>(11) 3012-5678</span>
+                        </li>
+                        <li class="icon-text">
+                            <i class="fas fa-file-alt"></i>
+                            <span>CNPJ: 98.765.432/0001-11</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aquantex. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(navLinks.classList.contains('nav-active')) {
+                    navLinks.classList.remove('nav-active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
